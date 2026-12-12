@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Luyện Tiếng Anh 12 - Chuẩn Ma Trận Sở GD&ĐT Tây Ninh (2026-2027)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Marked.js for AI Markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+              900: '#172554',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .option-card {
+      transition: all 0.18s ease;
+    }
+    .option-card:hover:not(.disabled-opt) {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+    .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-top: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .markdown-body h3 { font-size: 1.05rem; }
+    .markdown-body p { margin-bottom: 0.65rem; line-height: 1.65; }
+    .markdown-body ul, .markdown-body ol {
+      padding-left: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+    .markdown-body ul { list-style-type: disc; }
+    .markdown-body ol { list-style-type: decimal; }
+    .markdown-body li { margin-bottom: 0.35rem; line-height: 1.6; }
+    .markdown-body strong { color: #0f172a; font-weight: 700; }
+    .markdown-body blockquote {
+      border-left: 4px solid #3b82f6;
+      background: #eff6ff;
+      padding: 0.6rem 1rem;
+      border-radius: 0.5rem;
+      margin: 0.75rem 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Header & Gemini API Configuration Bar -->
+  <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand Title -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center border border-white/25 shrink-0">
+              <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-base sm:text-lg font-bold tracking-tight">TIẾNG ANH 12 • SỞ GD&ĐT TÂY NINH</h1>
+                <span class="text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                  Cuối Kỳ I • 2026–2027
+                </span>
+              </div>
+              <p class="text-xs text-blue-100/90">Luyện đề chuẩn Ma trận 35 câu (7.0đ) & Phân tích AI chuyên sâu</p>
+            </div>
+          </div>
+          <!-- Mobile Toggle Config -->
+          <button id="toggleApiPanelBtn" class="lg:hidden px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-medium flex items-center gap-1.5 border border-white/20">
+            <span>Cấu hình AI</span>
+            <span id="mobileKeyDot" class="w-2 h-2 rounded-full bg-rose-400"></span>
+          </button>
+        </div>
+
+        <!-- Gemini API Key & Model Controls -->
+        <div id="apiConfigPanel" class="hidden lg:flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white/10 backdrop-blur-md p-2 rounded-xl border border-white/15">
+          <!-- API Key Input -->
+          <div class="relative flex items-center flex-1 min-w-[210px]">
+            <input
+              type="password"
+              id="geminiApiKeyInput"
+              placeholder="Nhập Gemini API Key..."
+              class="w-full bg-slate-900/50 text-white placeholder-blue-200/60 text-xs rounded-lg pl-3 pr-8 py-2 border border-white/20 focus:outline-none focus:border-amber-300"
+            />
+            <button
+              type="button"
+              id="toggleKeyVisibility"
+              title="Ẩn/Hiện API Key"
+              class="absolute right-2 text-blue-200 hover:text-white p-1"
+            >
+              <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Save Key Button -->
+          <button
+            type="button"
+            id="saveApiKeyBtn"
+            class="px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm shrink-0"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Save Key</span>
+          </button>
+
+          <!-- Model Selector -->
+          <div class="flex items-center gap-1.5">
+            <select
+              id="geminiModelSelect"
+              title="Chọn mô hình Gemini"
+              class="bg-slate-900/60 text-white text-xs rounded-lg px-2.5 py-2 border border-white/20 focus:outline-none focus:border-amber-300 cursor-pointer"
+            >
+              <option value="gemini-3.8-flash">gemini-3.8-flash (Mới nhất • Nhanh)</option>
+              <option value="gemini-3.6-flash" selected>gemini-3.6-flash (Ổn định • Tiết kiệm)</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen (Thế hệ 4 Đa năng)</option>
+              <option value="gemini-4-neon">gemini-4-neon (Phân tích sâu)</option>
+              <option value="gemini-4-carbon">gemini-4-carbon (Suy luận cao cấp)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Siêu tốc)</option>
+              <option value="custom">Nhập tên model khác...</option>
+            </select>
+            <input
+              type="text"
+              id="customModelInput"
+              placeholder="Tên model..."
+              class="hidden w-32 bg-slate-900/60 text-white placeholder-blue-200/60 text-xs rounded-lg px-2.5 py-2 border border-amber-300/60 focus:outline-none"
+            />
+          </div>
+
+          <!-- Guide Button -->
+          <button
+            type="button"
+            id="openGuideModalBtn"
+            class="px-2.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-amber-200 font-medium text-xs transition flex items-center justify-center gap-1 border border-white/15 shrink-0"
+            title="Hướng dẫn lấy Gemini API Key miễn phí"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Lấy API Key</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Status sub-bar -->
+      <div class="mt-2 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-100">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span id="apiStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+            Chưa lưu API Key (Vẫn làm đề mẫu bình thường)
+          </span>
+          <button id="openMatrixModalBtn" class="underline hover:text-amber-200 transition font-medium">
+            Xem bảng Ma trận đề Sở GD&ĐT Tây Ninh
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="generateAiExamBtn"
+            class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs transition flex items-center gap-1.5 shadow-sm"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>Tạo đề mới bằng AI (Chuẩn ma trận)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- Results & Analytics Section (Hidden until submitted) -->
+    <section id="resultsSection" class="hidden mb-8 space-y-6">
+      <!-- Score Overview Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-brand-800 to-indigo-700 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-blue-200 font-semibold">Kết quả bài kiểm tra</span>
+            <h2 class="text-xl sm:text-2xl font-bold mt-0.5">BẢNG ĐIỂM & PHÂN TÍCH NĂNG LỰC</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="retryExamBtn" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-semibold border border-white/25 transition">
+              Làm lại đề này
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+          <!-- Thang 7.0 (Chuẩn ma trận) -->
+          <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 flex flex-col justify-between">
+            <span class="text-xs font-semibold text-brand-700 uppercase">Điểm Ma Trận (Thang 7.0)</span>
+            <div class="my-2 flex items-baseline gap-1.5">
+              <span id="scoreSeven" class="text-4xl font-extrabold text-brand-800">0.0</span>
+              <span class="text-base font-semibold text-brand-600">/ 7.0 đ</span>
+            </div>
+            <p class="text-xs text-slate-600">35 câu trắc nghiệm × 0.2đ/câu (70% tổng bài)</p>
+          </div>
+
+          <!-- Quy đổi thang 10 -->
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex flex-col justify-between">
+            <span class="text-xs font-semibold text-indigo-700 uppercase">Quy Đổi Thang 10.0</span>
+            <div class="my-2 flex items-baseline gap-1.5">
+              <span id="scoreTen" class="text-4xl font-extrabold text-indigo-800">0.00</span>
+              <span class="text-base font-semibold text-indigo-600">/ 10 đ</span>
+            </div>
+            <p class="text-xs text-slate-600">Tỷ lệ tương đương phần trắc nghiệm khách quan</p>
+          </div>
+
+          <!-- Số câu đúng -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col justify-between">
+            <span class="text-xs font-semibold text-emerald-700 uppercase">Số Câu Chính Xác</span>
+            <div class="my-2 flex items-baseline gap-1.5">
+              <span id="correctCountDisplay" class="text-4xl font-extrabold text-emerald-700">0</span>
+              <span class="text-base font-semibold text-emerald-600">/ 35 câu</span>
+            </div>
+            <p id="accuracyPercentText" class="text-xs text-slate-600">Tỷ lệ chính xác: 0%</p>
+          </div>
+
+          <!-- Thời gian hoàn thành -->
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col justify-between">
+            <span class="text-xs font-semibold text-amber-700 uppercase">Thời Gian Làm Bài</span>
+            <div class="my-2 flex items-baseline gap-1.5">
+              <span id="timeTakenDisplay" class="text-3xl font-extrabold text-amber-800">00:00</span>
+            </div>
+            <p class="text-xs text-slate-600">Thời gian quy định: 45 phút</p>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="px-6 pb-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Chart 1: 5 Kỹ năng -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-slate-800">Biểu đồ 1: Tỷ lệ chính xác theo 5 Kỹ năng (%)</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-brand-100 text-brand-700 font-medium">Ma trận Tây Ninh</span>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="skillsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: 3 Cấp độ tư duy -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-slate-800">Biểu đồ 2: Kết quả theo Cấp độ tư duy (Biết - Hiểu - Vận dụng)</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 font-medium">35 Câu</span>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="levelsChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Analysis Call-to-Action & Output -->
+        <div class="px-6 pb-6">
+          <div class="bg-gradient-to-br from-slate-900 to-brand-900 rounded-2xl p-5 text-white shadow-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-400 text-slate-900">GEMINI AI COACH</span>
+                  <h3 class="text-base sm:text-lg font-bold">Nhận xét & Lộ trình ôn tập cá nhân hóa</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-blue-100 mt-1">
+                  AI sẽ phân tích các đơn vị kiến thức bạn làm sai dựa trên ma trận đề Tây Ninh và đề xuất chiến thuật cải thiện điểm số.
+                </p>
+              </div>
+              <button
+                id="analyzeWithAiBtn"
+                class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm transition flex items-center justify-center gap-2 shrink-0 shadow-lg"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+                <span>Phân tích chuyên sâu bằng Gemini AI</span>
+              </button>
+            </div>
+
+            <!-- AI Analysis Output Box -->
+            <div id="aiAnalysisContainer" class="hidden mt-5 bg-white text-slate-800 rounded-xl p-5 border border-blue-200 shadow-inner">
+              <div id="aiLoadingState" class="hidden py-8 flex flex-col items-center justify-center text-center">
+                <div class="w-10 h-10 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin mb-3"></div>
+                <p class="text-sm font-semibold text-brand-800">Giáo viên AI đang chấm và phân tích chi tiết từng chuyên đề...</p>
+                <p class="text-xs text-slate-500 mt-1">Đang đối chiếu với Ma trận đề Cuối kỳ I Tiếng Anh 12 Tây Ninh</p>
+              </div>
+              <div id="aiAnalysisContent" class="markdown-body text-sm"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Content & Sidebar Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Exam Paper (8 cols) -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Exam Title Banner -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div>
+              <span id="examSourceTag" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 mb-1.5">
+                Đề chuẩn Ma trận • Bộ đề mẫu số 01
+              </span>
+              <h2 id="examMainTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">
+                ĐỀ KIỂM TRA CUỐI KỲ I – MÔN TIẾNG ANH LỚP 12 (2026–2027)
+              </h2>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-500">Cấu trúc trắc nghiệm</div>
+              <div class="text-sm font-bold text-brand-700">35 câu • 7.0 điểm (0.2đ/câu)</div>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl">
+            <span><strong>Lưu ý:</strong> Phần Tự luận/Nói (3.0 điểm = 30%) được tổ chức kiểm tra riêng theo quy định Sở GD&ĐT Tây Ninh.</span>
+            <span class="text-brand-700 font-semibold">Chọn 1 đáp án đúng nhất (A, B, C hoặc D)</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Questions Container -->
+        <div id="examBlocksContainer" class="space-y-6"></div>
+      </div>
+
+      <!-- Right Column: Sticky Timer & Navigation Palette (4 cols) -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+        <!-- Timer & Submit Card -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Thời gian còn lại</span>
+            <button id="pauseTimerBtn" class="text-xs font-semibold text-brand-600 hover:text-brand-800 px-2 py-1 rounded bg-brand-50">
+              Tạm dừng
+            </button>
+          </div>
+
+          <div class="my-3 flex items-center justify-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <span id="timerDisplay" class="text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">45:00</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="mb-4">
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+              <span>Tiến độ làm bài</span>
+              <span id="answeredCounterText">0 / 35 câu</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="progressBarFill" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button
+            id="submitExamBtn"
+            class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-brand-600/20 transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Nộp bài & Chấm điểm</span>
+          </button>
+        </div>
+
+        <!-- Question Palette -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-800">Bảng câu hỏi (1 – 35)</h3>
+            <span class="text-[11px] text-slate-500">Nhấn để cuộn nhanh</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 mb-3 pb-2 border-b border-slate-100">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-brand-600 inline-block"></span> Đã chọn</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Đúng</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Sai</span>
+          </div>
+
+          <!-- 5 Sections Mini Map -->
+          <div id="questionPaletteGrid" class="grid grid-cols-7 gap-1.5"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Modal 1: Hướng dẫn lấy Gemini API Key -->
+  <div id="apiGuideModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-fadeIn">
+      <div class="bg-brand-800 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
+          <h3 class="font-bold text-base">Hướng dẫn lấy Gemini API Key miễn phí</h3>
+        </div>
+        <button id="closeGuideModalBtn" class="text-blue-200 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-sm text-slate-700">
+        <p class="text-slate-600">
+          Bạn có thể tạo <strong>Gemini API Key hoàn toàn miễn phí</strong> từ Google AI Studio chỉ trong 30 giây để mở khóa tính năng phân tích bài làm và sinh đề mới tự động:
+        </p>
+
+        <ol class="space-y-3">
+          <li class="flex gap-3">
+            <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>
+              Truy cập trang quản lý khóa của Google tại:
+              <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-brand-600 font-bold underline hover:text-brand-800">
+                https://aistudio.google.com/app/apikey
+              </a>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>Đăng nhập bằng tài khoản Google (Gmail) cá nhân của bạn.</div>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>Nhấn vào nút xanh <strong>"Create API key"</strong> (Tạo khóa API) → chọn dự án bất kỳ hoặc nhấn <em>Create API key in new project</em>.</div>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <div>Nhấn <strong>Copy</strong> đoạn mã bắt đầu bằng <code>AIzaSy...</code>, dán vào ô <strong>"Nhập Gemini API Key"</strong> trên thanh công cụ và bấm <strong>Save Key</strong>.</div>
+          </li>
+        </ol>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800">
+          <strong>Bảo mật:</strong> API Key được lưu trực tiếp trong trình duyệt (<code>localStorage</code>) của thiết bị bạn, không gửi về bất kỳ máy chủ trung gian nào khác ngoài Google Gemini API.
+        </div>
+      </div>
+
+      <div class="px-6 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button id="closeGuideModalFooterBtn" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs">
+          Đã hiểu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Ma trận đề Sở GD&ĐT Tây Ninh -->
+  <div id="matrixModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-brand-800 text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-bold text-base">MA TRẬN ĐỀ KIỂM TRA CUỐI KỲ I – NĂM HỌC 2026-2027</h3>
+          <p class="text-xs text-blue-200">Môn Tiếng Anh Lớp 12 • Sở GD&ĐT Tây Ninh (35 câu trắc nghiệm = 7.0 điểm)</p>
+        </div>
+        <button id="closeMatrixModalBtn" class="text-blue-200 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto text-xs">
+        <table class="w-full border-collapse border border-slate-300">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800 font-bold text-center">
+              <th class="border border-slate-300 p-2">TT</th>
+              <th class="border border-slate-300 p-2">Kỹ năng</th>
+              <th class="border border-slate-300 p-2 text-left">Nội dung / Đơn vị kiến thức</th>
+              <th class="border border-slate-300 p-2">Biết</th>
+              <th class="border border-slate-300 p-2">Hiểu</th>
+              <th class="border border-slate-300 p-2">Vận dụng</th>
+              <th class="border border-slate-300 p-2">Số câu</th>
+              <th class="border border-slate-300 p-2">Điểm</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td rowspan="11" class="border border-slate-300 p-2 text-center font-bold">1</td>
+              <td rowspan="11" class="border border-slate-300 p-2 font-semibold">Đọc điền thông báo / tờ rơi / quảng cáo<br><span class="text-slate-500 font-normal">(2 đoạn)</span></td>
+              <td class="border border-slate-300 p-1.5">Từ vựng / Thành ngữ</td>
+              <td class="border border-slate-300 p-1.5 text-center">-</td>
+              <td class="border border-slate-300 p-1.5 text-center font-semibold">1</td>
+              <td class="border border-slate-300 p-1.5 text-center font-semibold">1</td>
+              <td rowspan="11" class="border border-slate-300 p-2 text-center font-bold">12</td>
+              <td rowspan="11" class="border border-slate-300 p-2 text-center font-bold">2.4</td>
+            </tr>
+            <tr><td class="border border-slate-300 p-1.5">Cụm từ cố định (Collocations)</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Hình thái từ (Word form)</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Giới từ (Prepositions)</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Mạo từ (Articles)</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Lượng từ (Quantifiers)</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Cụm động từ (Phrasal verbs)</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Từ kết nối (Linking words)</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">So sánh (Comparisons)</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Đại từ quan hệ (Relative pronouns)</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Dạng đúng động từ (Verb forms)</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+
+            <tr>
+              <td rowspan="3" class="border border-slate-300 p-2 text-center font-bold">2</td>
+              <td rowspan="3" class="border border-slate-300 p-2 font-semibold">Sắp xếp</td>
+              <td class="border border-slate-300 p-1.5">Hội thoại (3 lượt và 5 lượt)</td>
+              <td class="border border-slate-300 p-1.5 text-center font-semibold">2</td>
+              <td class="border border-slate-300 p-1.5 text-center">-</td>
+              <td class="border border-slate-300 p-1.5 text-center">-</td>
+              <td rowspan="3" class="border border-slate-300 p-2 text-center font-bold">5</td>
+              <td rowspan="3" class="border border-slate-300 p-2 text-center font-bold">1.0</td>
+            </tr>
+            <tr><td class="border border-slate-300 p-1.5">Lá thư (5 câu)</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Đoạn văn (Mỗi đoạn 5 câu)</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td></tr>
+
+            <tr>
+              <td rowspan="8" class="border border-slate-300 p-2 text-center font-bold">3</td>
+              <td rowspan="8" class="border border-slate-300 p-2 font-semibold">Đọc hiểu 1<br><span class="text-slate-500 font-normal">(8 câu)</span></td>
+              <td class="border border-slate-300 p-1.5">Thông tin chi tiết (Not mentioned)</td>
+              <td class="border border-slate-300 p-1.5 text-center font-semibold">1</td>
+              <td class="border border-slate-300 p-1.5 text-center">-</td>
+              <td class="border border-slate-300 p-1.5 text-center">-</td>
+              <td rowspan="8" class="border border-slate-300 p-2 text-center font-bold">8</td>
+              <td rowspan="8" class="border border-slate-300 p-2 text-center font-bold">1.6</td>
+            </tr>
+            <tr><td class="border border-slate-300 p-1.5">Từ đồng nghĩa</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Từ trái nghĩa</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Từ tham chiếu</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Paraphrasing</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">True / NOT True</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Đặt câu vào đoạn</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Định vị thông tin theo đoạn</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+
+            <tr>
+              <td rowspan="5" class="border border-slate-300 p-2 text-center font-bold">4</td>
+              <td rowspan="5" class="border border-slate-300 p-2 font-semibold">Đọc hiểu 2<br><span class="text-slate-500 font-normal">(5 câu)</span></td>
+              <td class="border border-slate-300 p-1.5">Từ tham chiếu</td>
+              <td class="border border-slate-300 p-1.5 text-center font-semibold">1</td>
+              <td class="border border-slate-300 p-1.5 text-center">-</td>
+              <td class="border border-slate-300 p-1.5 text-center">-</td>
+              <td rowspan="5" class="border border-slate-300 p-2 text-center font-bold">5</td>
+              <td rowspan="5" class="border border-slate-300 p-2 text-center font-bold">1.0</td>
+            </tr>
+            <tr><td class="border border-slate-300 p-1.5">Từ đồng nghĩa</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">True / Not True</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Thông tin chi tiết</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td></tr>
+            <tr><td class="border border-slate-300 p-1.5">Ý chính / Tiêu đề</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center">-</td><td class="border border-slate-300 p-1.5 text-center font-semibold">1</td></tr>
+
+            <tr>
+              <td class="border border-slate-300 p-2 text-center font-bold">5</td>
+              <td class="border border-slate-300 p-2 font-semibold">Viết</td>
+              <td class="border border-slate-300 p-1.5">Chuyển đổi thì (Tense transformation)</td>
+              <td class="border border-slate-300 p-1.5 text-center font-semibold">5</td>
+              <td class="border border-slate-300 p-1.5 text-center">-</td>
+              <td class="border border-slate-300 p-1.5 text-center">-</td>
+              <td class="border border-slate-300 p-2 text-center font-bold">5</td>
+              <td class="border border-slate-300 p-2 text-center font-bold">1.0</td>
+            </tr>
+            <tr class="bg-brand-50 font-bold text-brand-900">
+              <td colspan="3" class="border border-slate-300 p-2 text-right">TỔNG CỘNG PHẦN TRẮC NGHIỆM (70%)</td>
+              <td class="border border-slate-300 p-2 text-center">20 câu</td>
+              <td class="border border-slate-300 p-2 text-center">10 câu</td>
+              <td class="border border-slate-300 p-2 text-center">5 câu</td>
+              <td class="border border-slate-300 p-2 text-center">35 câu</td>
+              <td class="border border-slate-300 p-2 text-center">7.0 đ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Exam Generator Overlay Loading -->
+  <div id="aiGeneratingModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl border border-slate-200">
+      <div class="w-14 h-14 border-4 border-brand-100 border-t-brand-600 rounded-full animate-spin mx-auto mb-4"></div>
+      <h3 class="text-lg font-bold text-slate-900">Đang biên soạn đề thi mới bằng Gemini AI</h3>
+      <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+        Hệ thống đang tạo đủ <strong>35 câu trắc nghiệm mới</strong> bám sát 100% ma trận Sở GD&ĐT Tây Ninh (Đọc điền, Sắp xếp, Đọc hiểu 1 & 2, Chuyển đổi thì). Quá trình này mất khoảng 15–25 giây...
+      </p>
+    </div>
+  </div>
+
+  <!-- Application Logic & Complete Exam Dataset -->
+  <script>
+    // =========================================================================
+    // 1. DEFAULT EXAM DATA (35 QUESTIONS - 100% TÂY NINH MATRIX ALIGNED)
+    // =========================================================================
+    const DEFAULT_EXAM = {
+      title: "ĐỀ KIỂM TRA CUỐI KỲ I – MÔN TIẾNG ANH LỚP 12 (2026–2027)",
+      sourceTag: "Đề chuẩn Ma trận • Bộ đề mẫu số 01 (Sở GD&ĐT Tây Ninh)",
+      sections: [
+        // ---------------------------------------------------------------------
+        // PHẦN 1: ĐỌC ĐIỀN THÔNG BÁO / TỜ RƠI / QUẢNG CÁO (2 ĐOẠN - 12 CÂU)
+        // ---------------------------------------------------------------------
+        {
+          id: "sec1",
+          skillName: "Đọc điền thông báo/tờ rơi",
+          header: "PHẦN 1. ĐỌC ĐIỀN THÔNG BÁO / TỜ RƠI / QUẢNG CÁO (12 câu – 2.4 điểm)",
+          blocks: [
+            {
+              instruction: "Read the following advertisement and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+              passageTitle: "DISCOVER BA DEN MOUNTAIN – THE ROOF OF SOUTHERN VIETNAM!",
+              passageHtml: `
+                <p class="mb-2">Looking for an unforgettable weekend escape in Tay Ninh? Join our <strong>(1) ________</strong> eco-cultural tour to Ba Den Mountain, where breathtaking natural scenery meets centuries-old spiritual heritage!</p>
+                <p class="mb-2">Visitors will glide smoothly above lush tropical forests via a modern cable car system, enjoying panoramic views of Dau Tieng Lake. At the summit, you can admire the majestic Bronze Buddha Statue and take <strong>(2) ________</strong> of tranquil moments away from city noise.</p>
+                <p class="mb-2">Our experienced local guides will share fascinating stories about the region's history and unique biodiversity. Whether you are a nature lover or a photography enthusiast, this journey promises to <strong>(3) ________</strong> your expectations.</p>
+                <p class="mb-2">Departures are available every Saturday and Sunday <strong>(4) ________</strong> 6:30 AM from Tay Ninh City Center. Book before Friday to receive <strong>(5) ________</strong> 15% early-bird discount and a complimentary traditional vegetarian lunch.</p>
+                <p>Don't let this golden opportunity slip through your <strong>(6) ________</strong>! Call 0276-382-XXXX or visit <em>www.tayninh-ecotour.vn</em> today.</p>
+              `,
+              questions: [
+                {
+                  num: 1,
+                  skill: "Đọc điền thông báo/tờ rơi",
+                  topic: "Hình thái từ (Word form)",
+                  level: "Biết",
+                  prompt: "Question 1:",
+                  options: ["inspire", "inspiration", "inspiring", "inspiringly"],
+                  answer: 2,
+                  explanation: "Trước danh từ ghép 'eco-cultural tour' cần một tính từ để bổ nghĩa. 'Inspiring' (đầy cảm hứng) là tính từ phù hợp."
+                },
+                {
+                  num: 2,
+                  skill: "Đọc điền thông báo/tờ rơi",
+                  topic: "Cụm từ cố định (Collocations)",
+                  level: "Hiểu",
+                  prompt: "Question 2:",
+                  options: ["advantage", "attention", "notice", "measure"],
+                  answer: 0,
+                  explanation: "Cụm từ cố định 'take advantage of something' nghĩa là tận dụng, tranh thủ điều gì đó."
+                },
+                {
+                  num: 3,
+                  skill: "Đọc điền thông báo/tờ rơi",
+                  topic: "Từ vựng (Vocabulary)",
+                  level: "Hiểu",
+                  prompt: "Question 3:",
+                  options: ["exceed", "enlarge", "expand", "extend"],
+                  answer: 0,
+                  explanation: "Cụm 'exceed one's expectations' nghĩa là vượt xa mong đợi của ai đó."
+                },
+                {
+                  num: 4,
+                  skill: "Đọc điền thông báo/tờ rơi",
+                  topic: "Giới từ (Prepositions)",
+                  level: "Biết",
+                  prompt: "Question 4:",
+                  options: ["in", "on", "at", "by"],
+                  answer: 2,
+                  explanation: "Trước giờ cụ thể (6:30 AM) ta dùng giới từ 'at'."
+                },
+                {
+                  num: 5,
+                  skill: "Đọc điền thông báo/tờ rơi",
+                  topic: "Mạo từ (Articles)",
+                  level: "Biết",
+                  prompt: "Question 5:",
+                  options: ["a", "an", "the", "Ø (no article)"],
+                  answer: 0,
+                  explanation: "Cụm 'a 15% early-bird discount' (15 đọc là fifteen, bắt đầu bằng phụ âm /f/) nên dùng mạo từ 'a'."
+                },
+                {
+                  num: 6,
+                  skill: "Đọc điền thông báo/tờ rơi",
+                  topic: "Thành ngữ (Idioms)",
+                  level: "Vận dụng",
+                  prompt: "Question 6:",
+                  options: ["hands", "fingers", "palms", "arms"],
+                  answer: 1,
+                  explanation: "Thành ngữ 'slip through your fingers' nghĩa là để vụt mất cơ hội quý giá."
+                }
+              ]
+            },
+            {
+              instruction: "Read the following leaflet and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+              passageTitle: "SMART & GREEN CAMPUS INITIATIVE 2026",
+              passageHtml: `
+                <p class="mb-2">Dear Students, our high school is launching the <strong>"Green & Digital Youth"</strong> campaign this semester to reduce carbon emissions while modernizing study habits.</p>
+                <p class="mb-2">First, please bring reusable water bottles instead of single-use plastic ones. Even <strong>(7) ________</strong> small daily actions can create a massive positive impact on our school environment.</p>
+                <p class="mb-2">Second, students are encouraged to <strong>(8) ________</strong> old textbooks and electronic waste at the Green Corner near the library every Wednesday afternoon.</p>
+                <p class="mb-2"><strong>(9) ________</strong> traditional paper handouts, teachers will upload interactive worksheets onto our school learning portal. This digital shift makes revision <strong>(10) ________</strong> and more convenient than ever before.</p>
+                <p class="mb-2">We are also looking for student ambassadors <strong>(11) ________</strong> possess strong communication skills and passion for sustainability.</p>
+                <p>Remember <strong>(12) ________</strong> your class monitor before Friday if you wish to join the organizing committee!</p>
+              `,
+              questions: [
+                {
+                  num: 7,
+                  skill: "Đọc điền thông báo/tờ rơi",
+                  topic: "Lượng từ (Quantifiers)",
+                  level: "Biết",
+                  prompt: "Question 7:",
+                  options: ["a few", "a little", "much", "every"],
+                  answer: 0,
+                  explanation: "'Actions' là danh từ đếm được số nhiều nên dùng lượng từ 'a few' (một vài)."
+                },
+                {
+                  num: 8,
+                  skill: "Đọc điền thông báo/tờ rơi",
+                  topic: "Cụm động từ (Phrasal verbs)",
+                  level: "Biết",
+                  prompt: "Question 8:",
+                  options: ["drop off", "put off", "take off", "turn off"],
+                  answer: 0,
+                  explanation: "'Drop off' nghĩa là mang tới gửi, thả xuống điểm tập kết; 'put off' (trì hoãn), 'take off' (cất cánh/cởi ra), 'turn off' (tắt)."
+                },
+                {
+                  num: 9,
+                  skill: "Đọc điền thông báo/tờ rơi",
+                  topic: "Từ kết nối (Linking words)",
+                  level: "Hiểu",
+                  prompt: "Question 9:",
+                  options: ["Instead of", "Because of", "In spite of", "In addition to"],
+                  answer: 0,
+                  explanation: "'Instead of' (Thay vì) phù hợp ngữ cảnh: Thay vì phát phiếu giấy truyền thống, giáo viên sẽ tải bài tập tương tác lên cổng học tập."
+                },
+                {
+                  num: 10,
+                  skill: "Đọc điền thông báo/tờ rơi",
+                  topic: "So sánh (Comparisons)",
+                  level: "Biết",
+                  prompt: "Question 10:",
+                  options: ["faster", "fastest", "as fast", "the fastest"],
+                  answer: 0,
+                  explanation: "Cấu trúc so sánh hơn song song: 'faster and more convenient than ever before'."
+                },
+                {
+                  num: 11,
+                  skill: "Đọc điền thông báo/tờ rơi",
+                  topic: "Đại từ quan hệ (Relative pronouns)",
+                  level: "Biết",
+                  prompt: "Question 11:",
+                  options: ["who", "which", "whom", "whose"],
+                  answer: 0,
+                  explanation: "Thay thế cho danh từ chỉ người 'student ambassadors' và làm chủ ngữ cho động từ 'possess' nên dùng 'who'."
+                },
+                {
+                  num: 12,
+                  skill: "Đọc điền thông báo/tờ rơi",
+                  topic: "Dạng đúng động từ (Verb forms)",
+                  level: "Biết",
+                  prompt: "Question 12:",
+                  options: ["to contact", "contacting", "contact", "contacted"],
+                  answer: 0,
+                  explanation: "'Remember + to V' diễn tả việc nhớ phải làm một nhiệm vụ trong tương lai (nhớ liên hệ với lớp trưởng trước thứ Sáu)."
+                }
+              ]
+            }
+          ]
+        },
+
+        // ---------------------------------------------------------------------
+        // PHẦN 2: SẮP XẾP (5 CÂU - 1.0 ĐIỂM)
+        // ---------------------------------------------------------------------
+        {
+          id: "sec2",
+          skillName: "Sắp xếp",
+          header: "PHẦN 2. SẮP XẾP HỘI THOẠI / LÁ THƯ / ĐOẠN VĂN (5 câu – 1.0 điểm)",
+          blocks: [
+            {
+              instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+              passageTitle: "",
+              passageHtml: "",
+              questions: [
+                {
+                  num: 13,
+                  skill: "Sắp xếp",
+                  topic: "Hội thoại (3 lượt)",
+                  level: "Biết",
+                  prompt: `Question 13 (Hội thoại 3 lượt):<br>
+                    <div class="mt-2 p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-700 space-y-1 font-normal">
+                      <p><strong>a.</strong> Nam: Thanks, Lan! I've been practicing my presentation skills every evening.</p>
+                      <p><strong>b.</strong> Lan: Congratulations on winning first prize in the English Speaking Contest, Nam!</p>
+                      <p><strong>c.</strong> Lan: Your hard work really paid off. You sounded so confident on stage.</p>
+                    </div>`,
+                  options: ["b – a – c", "a – b – c", "b – c – a", "c – a – b"],
+                  answer: 0,
+                  explanation: "Trình tự tự nhiên: Lan chúc mừng Nam (b) → Nam cảm ơn và chia sẻ quá trình luyện tập (a) → Lan khen ngợi sự tự tin của Nam (c)."
+                },
+                {
+                  num: 14,
+                  skill: "Sắp xếp",
+                  topic: "Hội thoại (5 lượt)",
+                  level: "Biết",
+                  prompt: `Question 14 (Hội thoại 5 lượt):<br>
+                    <div class="mt-2 p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-700 space-y-1 font-normal">
+                      <p><strong>a.</strong> Minh: That's a great idea! How can we encourage more students to participate?</p>
+                      <p><strong>b.</strong> Hoa: We could set up a book-exchange corner right in the schoolyard during break time.</p>
+                      <p><strong>c.</strong> Minh: Hey Hoa, do you have any plans for the upcoming Reading Culture Week?</p>
+                      <p><strong>d.</strong> Hoa: Yes, I'm thinking of organizing a campaign to donate used books to rural schools.</p>
+                      <p><strong>e.</strong> Minh: Brilliant! Let's propose this plan to our homeroom teacher tomorrow morning.</p>
+                    </div>`,
+                  options: ["c – d – a – b – e", "c – b – a – d – e", "a – d – c – b – e", "c – d – e – b – a"],
+                  answer: 0,
+                  explanation: "Minh hỏi kế hoạch Tuần lễ Văn hóa đọc (c) → Hoa nêu ý tưởng quyên góp sách (d) → Minh hỏi cách thu hút học sinh (a) → Hoa đề xuất góc đổi sách ở sân trường (b) → Minh đồng tình đề xuất với GVCN (e)."
+                },
+                {
+                  num: 15,
+                  skill: "Sắp xếp",
+                  topic: "Lá thư (5 câu)",
+                  level: "Hiểu",
+                  prompt: `Question 15 (Lá thư):<br>
+                    <div class="mt-2 p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-700 space-y-1 font-normal">
+                      <p>Dear Alex,</p>
+                      <p><strong>a.</strong> Besides exploring historic temples, we also tried delicious local specialties like Trang Bang dew-wetted rice paper.</p>
+                      <p><strong>b.</strong> I hope this email finds you well and that your final exams are going smoothly.</p>
+                      <p><strong>c.</strong> Write back soon and tell me about your winter holiday plans!</p>
+                      <p><strong>d.</strong> Last weekend, my family took a memorable trip to Tay Ninh Province in southern Vietnam.</p>
+                      <p><strong>e.</strong> The highlight of our journey was watching the sunrise from the peak of Ba Den Mountain.</p>
+                      <p>Warm regards, Linh</p>
+                    </div>`,
+                  options: ["b – d – e – a – c", "d – b – a – e – c", "b – e – d – a – c", "b – d – a – c – e"],
+                  answer: 0,
+                  explanation: "Mở thư hỏi thăm (b) → Giới thiệu chuyến đi Tây Ninh cuối tuần qua (d) → Điểm nhấn ngắm bình minh trên núi Bà Đen (e) → Bên cạnh đó còn thưởng thức đặc sản bánh tráng phơi sương Trảng Bàng (a) → Kết thư mời hồi âm (c)."
+                },
+                {
+                  num: 16,
+                  skill: "Sắp xếp",
+                  topic: "Đoạn văn 1 (5 câu)",
+                  level: "Hiểu",
+                  prompt: `Question 16 (Đoạn văn):<br>
+                    <div class="mt-2 p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-700 space-y-1 font-normal">
+                      <p><strong>a.</strong> Firstly, it allows learners to access personalized study materials anytime and anywhere.</p>
+                      <p><strong>b.</strong> Artificial intelligence is rapidly transforming the way high school students prepare for exams.</p>
+                      <p><strong>c.</strong> However, educators emphasize that AI should serve as a supportive tool rather than a replacement for critical thinking.</p>
+                      <p><strong>d.</strong> In addition, intelligent tutoring systems can instantly identify grammatical errors and suggest improvements.</p>
+                      <p><strong>e.</strong> When used responsibly, this technology significantly boosts both learning efficiency and student confidence.</p>
+                    </div>`,
+                  options: ["b – a – d – c – e", "a – b – d – c – e", "b – d – a – e – c", "b – a – c – d – e"],
+                  answer: 0,
+                  explanation: "Câu chủ đề giới thiệu AI thay đổi cách ôn thi (b) → Luận điểm 1 'Firstly' (a) → Luận điểm 2 'In addition' (d) → Lưu ý phản biện 'However' (c) → Câu kết luận khẳng định giá trị khi dùng đúng cách (e)."
+                },
+                {
+                  num: 17,
+                  skill: "Sắp xếp",
+                  topic: "Đoạn văn 2 (5 câu)",
+                  level: "Vận dụng",
+                  prompt: `Question 17 (Đoạn văn):<br>
+                    <div class="mt-2 p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-700 space-y-1 font-normal">
+                      <p><strong>a.</strong> Consequently, urban green spaces are no longer seen merely as decorative parks, but as vital infrastructure for public health.</p>
+                      <p><strong>b.</strong> Rapid urbanization has brought economic prosperity to many cities, yet it has also intensified the urban heat island effect.</p>
+                      <p><strong>c.</strong> Beyond cooling the air, these vegetated zones absorb stormwater runoff and reduce noise pollution.</p>
+                      <p><strong>d.</strong> To counteract rising temperatures, city planners are increasingly integrating vertical forests and rooftop gardens into modern architecture.</p>
+                      <p><strong>e.</strong> Studies show that neighborhoods with dense tree canopies experience summer temperatures up to four degrees cooler than concrete-dominated districts.</p>
+                    </div>`,
+                  options: ["b – d – e – c – a", "b – e – d – a – c", "d – b – e – c – a", "b – d – c – e – a"],
+                  answer: 0,
+                  explanation: "Bối cảnh đô thị hóa gây hiệu ứng đảo nhiệt (b) → Giải pháp của nhà quy hoạch tích hợp rừng thẳng đứng/vườn mái (d) → Minh chứng số liệu giảm nhiệt độ (e) → Mở rộng lợi ích 'Beyond cooling the air' (c) → Hệ quả tổng kết 'Consequently' (a)."
+                }
+              ]
+            }
+          ]
+        },
+
+        // ---------------------------------------------------------------------
+        // PHẦN 3: ĐỌC HIỂU 1 (8 CÂU - 1.6 ĐIỂM)
+        // ---------------------------------------------------------------------
+        {
+          id: "sec3",
+          skillName: "Đọc hiểu 1 (8 câu)",
+          header: "PHẦN 3. ĐỌC HIỂU 1 (8 câu – 1.6 điểm)",
+          blocks: [
+            {
+              instruction: "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 18 to 25.",
+              passageTitle: "THE RISE OF GREEN CAREERS IN THE DIGITAL ERA",
+              passageHtml: `
+                <p class="mb-3">As global economies transition toward sustainability, a new wave of employment known as "green careers" is reshaping the job market for Generation Z. Unlike traditional environmental roles limited to conservationists or park rangers, modern green jobs span diverse sectors including renewable energy engineering, sustainable finance, green architecture, and circular supply chain management. <strong>[I]</strong></p>
+                <p class="mb-3">According to a 2026 report by the International Labour Organization, clean energy transition alone could generate over 30 million new jobs worldwide by 2030. <strong>[II]</strong> Governments and corporations are pouring unprecedented investments into solar farms, electric vehicle infrastructure, and carbon-capture technologies. Consequently, employers are actively seeking graduates who combine technical digital literacy with ecological awareness. <strong>[III]</strong></p>
+                <p class="mb-3">However, transitioning into a green economy presents notable challenges. Many developing regions face a sharp <u>shortage</u> of vocational training programs tailored to emerging green technologies. Furthermore, workers in traditional fossil-fuel industries require structured reskilling pathways so that <u>they</u> are not left behind during industrial restructuring. <strong>[IV]</strong></p>
+                <p>To bridge this skills gap, progressive universities are embedding sustainability modules across all disciplines—from computer science to business administration. <u>Students who cultivate adaptability and interdisciplinary problem-solving skills will be best positioned to thrive in this evolving landscape.</u> Ultimately, green careers offer young people not only financial stability but also the profound satisfaction of safeguarding the planet for future generations.</p>
+              `,
+              questions: [
+                {
+                  num: 18,
+                  skill: "Đọc hiểu 1 (8 câu)",
+                  topic: "Thông tin chi tiết (Not mentioned)",
+                  level: "Biết",
+                  prompt: "Question 18: Which of the following is NOT mentioned in paragraph 1 as a sector of modern green jobs?",
+                  options: [
+                    "Renewable energy engineering",
+                    "Sustainable finance",
+                    "Organic food packaging",
+                    "Green architecture"
+                  ],
+                  answer: 2,
+                  explanation: "Đoạn 1 liệt kê: renewable energy engineering, sustainable finance, green architecture, và circular supply chain management. 'Organic food packaging' không được nhắc tới."
+                },
+                {
+                  num: 19,
+                  skill: "Đọc hiểu 1 (8 câu)",
+                  topic: "Từ đồng nghĩa (Synonym)",
+                  level: "Hiểu",
+                  prompt: "Question 19: The word <u>shortage</u> in paragraph 3 is CLOSEST in meaning to ________.",
+                  options: ["abundance", "scarcity", "surplus", "expansion"],
+                  answer: 1,
+                  explanation: "'Shortage' (sự thiếu hụt) đồng nghĩa với 'scarcity' (sự khan hiếm, thiếu thốn). Các từ còn lại mang nghĩa dư thừa hoặc mở rộng."
+                },
+                {
+                  num: 20,
+                  skill: "Đọc hiểu 1 (8 câu)",
+                  topic: "Từ trái nghĩa (Antonym)",
+                  level: "Hiểu",
+                  prompt: "Question 20: The word <u>unprecedented</u> in paragraph 2 is OPPOSITE in meaning to ________.",
+                  options: ["ordinary", "historic", "massive", "groundbreaking"],
+                  answer: 0,
+                  explanation: "'Unprecedented' nghĩa là chưa từng có tiền lệ, phi thường → trái nghĩa với 'ordinary' (bình thường, thông thường)."
+                },
+                {
+                  num: 21,
+                  skill: "Đọc hiểu 1 (8 câu)",
+                  topic: "Từ tham chiếu (Reference)",
+                  level: "Biết",
+                  prompt: "Question 21: The word <u>they</u> in paragraph 3 refers to ________.",
+                  options: [
+                    "developing regions",
+                    "training programs",
+                    "green technologies",
+                    "workers in traditional fossil-fuel industries"
+                  ],
+                  answer: 3,
+                  explanation: "Câu văn: 'workers in traditional fossil-fuel industries require structured reskilling pathways so that they are not left behind...' → 'they' thay thế cho 'workers in traditional fossil-fuel industries'."
+                },
+                {
+                  num: 22,
+                  skill: "Đọc hiểu 1 (8 câu)",
+                  topic: "Paraphrasing",
+                  level: "Vận dụng",
+                  prompt: "Question 22: Which of the following best paraphrases the underlined sentence in paragraph 4?<br><em>\"Students who cultivate adaptability and interdisciplinary problem-solving skills will be best positioned to thrive in this evolving landscape.\"</em>",
+                  options: [
+                    "Learners developing flexibility and cross-disciplinary problem-solving abilities have the strongest advantage to succeed in this changing field.",
+                    "Only students majoring in environmental science can survive the rapid changes in the modern job market.",
+                    "Adaptability is far less important than memorizing technical theories when applying for green jobs.",
+                    "The changing job market prevents students from combining knowledge across different academic subjects."
+                  ],
+                  answer: 0,
+                  explanation: "'Cultivate adaptability' = 'developing flexibility'; 'interdisciplinary problem-solving skills' = 'cross-disciplinary problem-solving abilities'; 'best positioned to thrive' = 'have the strongest advantage to succeed'."
+                },
+                {
+                  num: 23,
+                  skill: "Đọc hiểu 1 (8 câu)",
+                  topic: "True / NOT True",
+                  level: "Hiểu",
+                  prompt: "Question 23: Which of the following is TRUE according to the passage?",
+                  options: [
+                    "Green careers are exclusively restricted to park rangers and wildlife conservationists.",
+                    "The clean energy shift is projected to create more than 30 million global jobs by 2030.",
+                    "Universities are removing business courses to focus solely on climate science.",
+                    "Traditional energy workers do not need any retraining during the green transition."
+                  ],
+                  answer: 1,
+                  explanation: "Đoạn 2 nêu rõ: 'clean energy transition alone could generate over 30 million new jobs worldwide by 2030'."
+                },
+                {
+                  num: 24,
+                  skill: "Đọc hiểu 1 (8 câu)",
+                  topic: "Đặt câu vào đoạn (Sentence insertion)",
+                  level: "Vận dụng",
+                  prompt: "Question 24: Where in the passage does the following sentence best fit?<br><em>\"For instance, data analysts are now hired to optimize smart power grids and minimize industrial energy waste.\"</em>",
+                  options: ["[I]", "[II]", "[III]", "[IV]"],
+                  answer: 2,
+                  explanation: "Câu cần chèn đưa ra ví dụ cụ thể ('For instance, data analysts...') minh họa cho câu ngay trước vị trí [III] nói về việc nhà tuyển dụng tìm kiếm nhân sự kết hợp kỹ năng số và nhận thức sinh thái."
+                },
+                {
+                  num: 25,
+                  skill: "Đọc hiểu 1 (8 câu)",
+                  topic: "Định vị thông tin theo đoạn (Paragraph location)",
+                  level: "Biết",
+                  prompt: "Question 25: In which paragraph does the writer mention the dual rewards of financial security and environmental purpose?",
+                  options: ["Paragraph 1", "Paragraph 2", "Paragraph 3", "Paragraph 4"],
+                  answer: 3,
+                  explanation: "Câu cuối cùng của đoạn 4 đề cập: 'green careers offer young people not only financial stability but also the profound satisfaction of safeguarding the planet'."
+                }
+              ]
+            }
+          ]
+        },
+
+        // ---------------------------------------------------------------------
+        // PHẦN 4: ĐỌC HIỂU 2 (5 CÂU - 1.0 ĐIỂM)
+        // ---------------------------------------------------------------------
+        {
+          id: "sec4",
+          skillName: "Đọc hiểu 2 (5 câu)",
+          header: "PHẦN 4. ĐỌC HIỂU 2 (5 câu – 1.0 điểm)",
+          blocks: [
+            {
+              instruction: "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 26 to 30.",
+              passageTitle: "CULTURAL HERITAGE IN THE AGE OF VIRTUAL REALITY",
+              passageHtml: `
+                <p class="mb-3">Preserving intangible and tangible cultural heritage has long been a race against time, climate change, and urban encroachment. Today, however, digital preservation technologies—such as 3D laser scanning, photogrammetry, and Virtual Reality (VR)—are revolutionizing how humanity safeguards its historical treasures.</p>
+                <p class="mb-3">By creating millimeter-accurate digital twins of ancient monuments, archaeologists can document intricate carvings before weathering erodes <u>them</u>. Even more remarkably, VR platforms allow students from remote rural villages to virtually step inside world-famous museums or walk through reconstructed ancient citadels without traveling thousands of miles. This democratization of cultural access fosters deeper cross-cultural empathy among young generations.</p>
+                <p class="mb-3">In Vietnam, several heritage sites have begun integrating interactive QR codes and VR exhibitions to <u>captivate</u> tech-savvy visitors. Rather than merely reading static plaques, tourists can witness historical festivals recreated in vivid 360-degree visuals.</p>
+                <p>Nevertheless, heritage experts caution that virtual experiences should complement, not replace, physical conservation. A digital replica cannot fully convey the sacred atmosphere of standing inside a centuries-old pagoda or participating in a live community festival. True preservation requires balancing cutting-edge innovation with grassroots community stewardship.</p>
+              `,
+              questions: [
+                {
+                  num: 26,
+                  skill: "Đọc hiểu 2 (5 câu)",
+                  topic: "Từ tham chiếu (Reference)",
+                  level: "Biết",
+                  prompt: "Question 26: The word <u>them</u> in paragraph 2 refers to ________.",
+                  options: [
+                    "digital twins",
+                    "archaeologists",
+                    "intricate carvings",
+                    "remote rural villages"
+                  ],
+                  answer: 2,
+                  explanation: "'Archaeologists can document intricate carvings before weathering erodes them' → 'them' chỉ những họa tiết chạm khắc tinh xảo ('intricate carvings')."
+                },
+                {
+                  num: 27,
+                  skill: "Đọc hiểu 2 (5 câu)",
+                  topic: "Từ đồng nghĩa (Synonym)",
+                  level: "Hiểu",
+                  prompt: "Question 27: The word <u>captivate</u> in paragraph 3 is CLOSEST in meaning to ________.",
+                  options: ["fascinate", "confuse", "discourage", "exhaust"],
+                  answer: 0,
+                  explanation: "'Captivate' (thu hút, lôi cuốn) đồng nghĩa với 'fascinate' (làm say mê, hấp dẫn)."
+                },
+                {
+                  num: 28,
+                  skill: "Đọc hiểu 2 (5 câu)",
+                  topic: "True / Not True",
+                  level: "Hiểu",
+                  prompt: "Question 28: Which of the following is NOT TRUE according to the passage?",
+                  options: [
+                    "3D laser scanning helps record detailed architectural features before erosion occurs.",
+                    "VR enables students in rural areas to explore distant historical landmarks.",
+                    "Some Vietnamese heritage sites use QR codes and 360-degree visuals to engage visitors.",
+                    "Heritage experts believe virtual replicas will soon make physical conservation unnecessary."
+                  ],
+                  answer: 3,
+                  explanation: "Đoạn 4 khẳng định ngược lại: 'virtual experiences should complement, not replace, physical conservation'."
+                },
+                {
+                  num: 29,
+                  skill: "Đọc hiểu 2 (5 câu)",
+                  topic: "Thông tin chi tiết (Detail)",
+                  level: "Biết",
+                  prompt: "Question 29: According to paragraph 4, what does true cultural preservation require?",
+                  options: [
+                    "Replacing traditional community festivals with online simulations",
+                    "Balancing modern technological innovation with local community stewardship",
+                    "Restricting tourist access to all centuries-old pagodas",
+                    "Focusing exclusively on 3D scanning rather than physical repairs"
+                  ],
+                  answer: 1,
+                  explanation: "Câu cuối đoạn 4: 'True preservation requires balancing cutting-edge innovation with grassroots community stewardship.'"
+                },
+                {
+                  num: 30,
+                  skill: "Đọc hiểu 2 (5 câu)",
+                  topic: "Ý chính / Tiêu đề (Main idea / Title)",
+                  level: "Vận dụng",
+                  prompt: "Question 30: Which of the following best serves as the title for the passage?",
+                  options: [
+                    "The Complete Replacement of Museums by Virtual Reality",
+                    "How Climate Change Destroys Ancient Monuments",
+                    "Bridging Past and Future: Digital Innovation in Heritage Preservation",
+                    "Why Young Tourists No Longer Visit Historical Sites"
+                  ],
+                  answer: 2,
+                  explanation: "Toàn bài nói về việc ứng dụng công nghệ số (3D, VR, QR) để bảo tồn và lan tỏa di sản văn hóa song hành cùng bảo tồn thực tế."
+                }
+              ]
+            }
+          ]
+        },
+
+        // ---------------------------------------------------------------------
+        // PHẦN 5: VIẾT - CHUYỂN ĐỔI THÌ (5 CÂU - 1.0 ĐIỂM)
+        // ---------------------------------------------------------------------
+        {
+          id: "sec5",
+          skillName: "Viết (Chuyển đổi thì)",
+          header: "PHẦN 5. VIẾT – CHUYỂN ĐỔI THÌ (5 câu – 1.0 điểm)",
+          blocks: [
+            {
+              instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions from 31 to 35.",
+              passageTitle: "",
+              passageHtml: "",
+              questions: [
+                {
+                  num: 31,
+                  skill: "Viết (Chuyển đổi thì)",
+                  topic: "Chuyển đổi thì (Quá khứ đơn ↔ Hiện tại hoàn thành)",
+                  level: "Biết",
+                  prompt: "Question 31: She started working as a volunteer for the Green Tay Ninh organization three years ago.",
+                  options: [
+                    "She has worked as a volunteer for the Green Tay Ninh organization for three years.",
+                    "She worked as a volunteer for the Green Tay Ninh organization since three years.",
+                    "She hasn't worked as a volunteer for the Green Tay Ninh organization for three years.",
+                    "She was working as a volunteer for the Green Tay Ninh organization for three years."
+                  ],
+                  answer: 0,
+                  explanation: "Cấu trúc: S + started/began + V-ing + khoảng thời gian + ago ⇔ S + have/has + V3/ed + for + khoảng thời gian."
+                },
+                {
+                  num: 32,
+                  skill: "Viết (Chuyển đổi thì)",
+                  topic: "Chuyển đổi thì (Lần cuối làm gì ↔ Hiện tại hoàn thành phủ định)",
+                  level: "Biết",
+                  prompt: "Question 32: The last time my family visited Ba Den Mountain was two years ago.",
+                  options: [
+                    "My family hasn't visited Ba Den Mountain for two years.",
+                    "My family didn't visit Ba Den Mountain for two years.",
+                    "My family has visited Ba Den Mountain since two years.",
+                    "My family hadn't visited Ba Den Mountain two years ago."
+                  ],
+                  answer: 0,
+                  explanation: "Cấu trúc: The last time + S + V2/ed + was + khoảng thời gian + ago ⇔ S + haven't/hasn't + V3/ed + for + khoảng thời gian."
+                },
+                {
+                  num: 33,
+                  skill: "Viết (Chuyển đổi thì)",
+                  topic: "Chuyển đổi thì (Lần đầu tiên làm gì ↔ Hiện tại hoàn thành)",
+                  level: "Biết",
+                  prompt: "Question 33: This is the first time Nam has ever participated in an international youth forum.",
+                  options: [
+                    "Nam has never participated in an international youth forum before.",
+                    "Nam participated in an international youth forum many times before.",
+                    "Nam hasn't participated in an international youth forum since last year.",
+                    "Nam was the first person to participate in an international youth forum."
+                  ],
+                  answer: 0,
+                  explanation: "Cấu trúc: This is the first time + S + have/has + (ever) + V3/ed ⇔ S + have/has + never + V3/ed + before."
+                },
+                {
+                  num: 34,
+                  skill: "Viết (Chuyển đổi thì)",
+                  topic: "Chuyển đổi thì (Quá khứ tiếp diễn & Quá khứ đơn)",
+                  level: "Biết",
+                  prompt: "Question 34: During our dinner last night, the power suddenly went out.",
+                  options: [
+                    "While we were having dinner last night, the power suddenly went out.",
+                    "While we had dinner last night, the power was suddenly going out.",
+                    "When we have dinner last night, the power suddenly went out.",
+                    "Before we had dinner last night, the power had suddenly gone out."
+                  ],
+                  answer: 0,
+                  explanation: "Hành động đang diễn ra trong quá khứ (were having dinner) thì hành động khác xen vào (went out) dùng 'While + QKTD, QKĐ'."
+                },
+                {
+                  num: 35,
+                  skill: "Viết (Chuyển đổi thì)",
+                  topic: "Chuyển đổi thì (Quá khứ hoàn thành & Quá khứ đơn)",
+                  level: "Biết",
+                  prompt: "Question 35: After the students had submitted their online essays, the teacher posted the answer key.",
+                  options: [
+                    "Before the teacher posted the answer key, the students had submitted their online essays.",
+                    "Before the students had submitted their online essays, the teacher posted the answer key.",
+                    "By the time the students submitted their online essays, the teacher had posted the answer key.",
+                    "After the teacher had posted the answer key, the students submitted their online essays."
+                  ],
+                  answer: 0,
+                  explanation: "Học sinh nộp bài xong trước (QKHT: had submitted) rồi giáo viên mới đăng đáp án sau (QKĐ: posted) ⇔ Before + QKĐ, QKHT."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let currentExam = JSON.parse(JSON.stringify(DEFAULT_EXAM));
+    let userAnswers = {}; // { questionNum: optionIndex (0..3) }
+    let isSubmitted = false;
+    let totalSeconds = 45 * 60; // 45 minutes
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+    let isPaused = false;
+    let skillsChartInstance = null;
+    let levelsChartInstance = null;
+
+    // Storage Keys
+    const LS_API_KEY = "tn_eng12_gemini_api_key";
+    const LS_MODEL_KEY = "tn_eng12_gemini_model";
+    const LS_CUSTOM_MODEL = "tn_eng12_gemini_custom_model";
+
+    // =========================================================================
+    // 3. INITIALIZATION & API KEY MANAGEMENT
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      initApiSettings();
+      renderExam();
+      renderQuestionPalette();
+      startTimer();
+      bindEvents();
+    });
+
+    function initApiSettings() {
+      const savedKey = localStorage.getItem(LS_API_KEY) || "";
+      const savedModel = localStorage.getItem(LS_MODEL_KEY) || "gemini-3.6-flash";
+      const savedCustom = localStorage.getItem(LS_CUSTOM_MODEL) || "";
+
+      const keyInput = document.getElementById("geminiApiKeyInput");
+      const modelSelect = document.getElementById("geminiModelSelect");
+      const customInput = document.getElementById("customModelInput");
+
+      keyInput.value = savedKey;
+      modelSelect.value = savedModel;
+      customInput.value = savedCustom;
+
+      if (savedModel === "custom") {
+        customInput.classList.remove("hidden");
+      }
+      updateApiStatusUI(savedKey);
+    }
+
+    function updateApiStatusUI(apiKey) {
+      const badge = document.getElementById("apiStatusBadge");
+      const mobileDot = document.getElementById("mobileKeyDot");
+      if (apiKey && apiKey.trim().length > 10) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Đã kết nối API Key (${getSelectedModel()})`;
+        mobileDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Chưa lưu API Key (Vẫn làm đề mẫu bình thường)`;
+        mobileDot.className = "w-2 h-2 rounded-full bg-rose-400";
+      }
+    }
+
+    function getSelectedModel() {
+      const selectVal = document.getElementById("geminiModelSelect").value;
+      if (selectVal === "custom") {
+        const customVal = document.getElementById("customModelInput").value.trim();
+        return customVal || "gemini-3.6-flash";
+      }
+      return selectVal;
+    }
+
+    function getSavedApiKey() {
+      return (document.getElementById("geminiApiKeyInput").value || localStorage.getItem(LS_API_KEY) || "").trim();
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-emerald-600 text-white border-emerald-500",
+        error: "bg-rose-600 text-white border-rose-500",
+        warning: "bg-amber-500 text-slate-950 border-amber-400",
+        info: "bg-slate-800 text-white border-slate-700"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 4. RENDER EXAM QUESTIONS & PALETTE
+    // =========================================================================
+    function renderExam() {
+      document.getElementById("examMainTitle").textContent = currentExam.title;
+      document.getElementById("examSourceTag").textContent = currentExam.sourceTag;
+
+      const container = document.getElementById("examBlocksContainer");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      currentExam.sections.forEach((sec) => {
+        const secWrapper = document.createElement("div");
+        secWrapper.className = "space-y-4";
+
+        // Section Header
+        const secHeader = document.createElement("div");
+        secHeader.className = "bg-brand-800 text-white px-5 py-3 rounded-2xl shadow-sm flex items-center justify-between";
+        secHeader.innerHTML = `
+          <h3 class="font-bold text-sm sm:text-base tracking-wide">${sec.header}</h3>
+        `;
+        secWrapper.appendChild(secHeader);
+
+        sec.blocks.forEach((block) => {
+          const card = document.createElement("div");
+          card.className = "bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5";
+
+          // Instruction & Passage
+          let headerHtml = `<p class="text-xs sm:text-sm italic font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">${block.instruction}</p>`;
+          if (block.passageTitle || block.passageHtml) {
+            headerHtml += `
+              <div class="bg-blue-50/40 border border-blue-100 rounded-2xl p-4 sm:p-5 text-sm sm:text-[15px] leading-relaxed text-slate-800">
+                ${block.passageTitle ? `<h4 class="font-extrabold text-center text-brand-900 text-base mb-3 tracking-wide">${block.passageTitle}</h4>` : ""}
+                <div class="prose max-w-none">${block.passageHtml}</div>
+              </div>
+            `;
+          }
+          card.innerHTML = headerHtml;
+
+          // Questions inside this block
+          const qList = document.createElement("div");
+          qList.className = "space-y-6 divide-y divide-slate-100";
+
+          block.questions.forEach((q, idx) => {
+            const qItem = document.createElement("div");
+            qItem.id = `question-card-${q.num}`;
+            qItem.className = idx === 0 ? "pt-1" : "pt-5";
+
+            const userChoice = userAnswers[q.num];
+            const isCorrect = isSubmitted && userChoice === q.answer;
+            const isWrong = isSubmitted && userChoice !== q.answer;
+
+            let statusBadge = "";
+            if (isSubmitted) {
+              if (isCorrect) {
+                statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">✓ Đúng (+0.2đ)</span>`;
+              } else {
+                statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">✗ Sai (Đáp án: ${letters[q.answer]})</span>`;
+              }
+            }
+
+            qItem.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="text-sm sm:text-[15px] font-bold text-slate-900">${q.prompt}</div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${q.topic} • ${q.level}</span>
+                  ${statusBadge}
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${q.options.map((opt, optIdx) => {
+                  let optClass = "border-slate-200 bg-white text-slate-700";
+                  let circleClass = "bg-slate-100 text-slate-700 border-slate-300";
+
+                  if (!isSubmitted) {
+                    if (userChoice === optIdx) {
+                      optClass = "border-brand-600 bg-brand-50 text-brand-900 ring-1 ring-brand-600";
+                      circleClass = "bg-brand-600 text-white border-brand-600";
+                    }
+                  } else {
+                    optClass += " disabled-opt cursor-default";
+                    if (optIdx === q.answer) {
+                      optClass = "disabled-opt border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold ring-1 ring-emerald-500";
+                      circleClass = "bg-emerald-600 text-white border-emerald-600";
+                    } else if (userChoice === optIdx && userChoice !== q.answer) {
+                      optClass = "disabled-opt border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500";
+                      circleClass = "bg-rose-600 text-white border-rose-600";
+                    }
+                  }
+
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectOption(${q.num}, ${optIdx})"
+                      ${isSubmitted ? "disabled" : ""}
+                      class="option-card text-left p-3 rounded-xl border flex items-start gap-3 ${optClass}"
+                    >
+                      <span class="w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${circleClass}">
+                        ${letters[optIdx]}
+                      </span>
+                      <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              ${isSubmitted ? `
+                <div class="mt-3 p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs sm:text-sm text-slate-800">
+                  <span class="font-bold text-amber-900">Giải thích chi tiết:</span> ${q.explanation}
+                </div>
+              ` : ""}
+            `;
+            qList.appendChild(qItem);
+          });
+
+          card.appendChild(qList);
+          secWrapper.appendChild(card);
+        });
+
+        container.appendChild(secWrapper);
+      });
+
+      updateProgressStats();
+    }
+
+    function selectOption(qNum, optIdx) {
+      if (isSubmitted) return;
+      userAnswers[qNum] = optIdx;
+      renderExam();
+      renderQuestionPalette();
+    }
+
+    function renderQuestionPalette() {
+      const grid = document.getElementById("questionPaletteGrid");
+      grid.innerHTML = "";
+      const allQuestions = getAllQuestions();
+
+      allQuestions.forEach((q) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.num;
+
+        let cls = "h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center ";
+        const userChoice = userAnswers[q.num];
+
+        if (!isSubmitted) {
+          if (userChoice !== undefined) {
+            cls += "bg-brand-600 text-white border-brand-600 shadow-sm";
+          } else {
+            cls += "bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-400";
+          }
+        } else {
+          if (userChoice === q.answer) {
+            cls += "bg-emerald-500 text-white border-emerald-600";
+          } else {
+            cls += "bg-rose-500 text-white border-rose-600";
+          }
+        }
+
+        btn.className = cls;
+        btn.onclick = () => {
+          const target = document.getElementById(`question-card-${q.num}`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function getAllQuestions() {
+      const list = [];
+      currentExam.sections.forEach((sec) => {
+        sec.blocks.forEach((b) => {
+          b.questions.forEach((q) => list.push(q));
+        });
+      });
+      return list;
+    }
+
+    function updateProgressStats() {
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById("answeredCounterText").textContent = `${answeredCount} / 35 câu`;
+      const pct = Math.round((answeredCount / 35) * 100);
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 5. TIMER LOGIC
+    // =========================================================================
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isPaused || isSubmitted) return;
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          showToast("Hết thời gian 45 phút! Hệ thống tự động nộp bài.", "warning");
+          gradeExam();
+          return;
+        }
+        remainingSeconds--;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      const el = document.getElementById("timerDisplay");
+      el.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      if (remainingSeconds <= 300) {
+        el.classList.add("text-rose-600");
+      } else {
+        el.classList.remove("text-rose-600");
+      }
+    }
+
+    // =========================================================================
+    // 6. GRADING & CHART.JS VISUALIZATION
+    // =========================================================================
+    function gradeExam() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(timerInterval);
+
+      const allQuestions = getAllQuestions();
+      let correctCount = 0;
+
+      // Aggregate by Skill & Cognitive Level
+      const skillStats = {
+        "Đọc điền thông báo/tờ rơi": { total: 0, correct: 0 },
+        "Sắp xếp": { total: 0, correct: 0 },
+        "Đọc hiểu 1 (8 câu)": { total: 0, correct: 0 },
+        "Đọc hiểu 2 (5 câu)": { total: 0, correct: 0 },
+        "Viết (Chuyển đổi thì)": { total: 0, correct: 0 }
+      };
+
+      const levelStats = {
+        "Biết": { correct: 0, wrong: 0 },
+        "Hiểu": { correct: 0, wrong: 0 },
+        "Vận dụng": { correct: 0, wrong: 0 }
+      };
+
+      allQuestions.forEach((q) => {
+        const isCorrect = userAnswers[q.num] === q.answer;
+        if (isCorrect) correctCount++;
+
+        if (skillStats[q.skill]) {
+          skillStats[q.skill].total++;
+          if (isCorrect) skillStats[q.skill].correct++;
+        }
+
+        if (levelStats[q.level]) {
+          if (isCorrect) levelStats[q.level].correct++;
+          else levelStats[q.level].wrong++;
+        }
+      });
+
+      const score7 = (correctCount * 0.2).toFixed(1);
+      const score10 = ((correctCount / 35) * 10).toFixed(2);
+      const accuracyPct = Math.round((correctCount / 35) * 100);
+
+      const elapsed = totalSeconds - remainingSeconds;
+      const eMins = Math.floor(elapsed / 60);
+      const eSecs = elapsed % 60;
+
+      document.getElementById("scoreSeven").textContent = score7;
+      document.getElementById("scoreTen").textContent = score10;
+      document.getElementById("correctCountDisplay").textContent = correctCount;
+      document.getElementById("accuracyPercentText").textContent = `Tỷ lệ chính xác: ${accuracyPct}%`;
+      document.getElementById("timeTakenDisplay").textContent = `${String(eMins).padStart(2, "0")}:${String(eSecs).padStart(2, "0")}`;
+
+      const submitBtn = document.getElementById("submitExamBtn");
+      submitBtn.disabled = true;
+      submitBtn.className = "w-full py-3 px-4 rounded-xl bg-slate-400 text-white font-bold text-sm cursor-not-allowed flex items-center justify-center gap-2";
+      submitBtn.innerHTML = `<span>Đã nộp bài (${score7} / 7.0 điểm)</span>`;
+
+      // Show results panel
+      const resSec = document.getElementById("resultsSection");
+      resSec.classList.remove("hidden");
+      resSec.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      renderExam();
+      renderQuestionPalette();
+      renderCharts(skillStats, levelStats);
+      showToast(`Chấm điểm hoàn tất! Bạn đạt ${score7}/7.0 điểm (${correctCount}/35 câu).`, "success");
+    }
+
+    function renderCharts(skillStats, levelStats) {
+      // Destroy old charts if re-rendering
+      if (skillsChartInstance) skillsChartInstance.destroy();
+      if (levelsChartInstance) levelsChartInstance.destroy();
+
+      // Chart 1: Horizontal Bar / Radar for 5 Skills (%)
+      const skillLabels = Object.keys(skillStats);
+      const skillPercentages = skillLabels.map((k) => {
+        const s = skillStats[k];
+        return s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+      });
+
+      const ctx1 = document.getElementById("skillsChart").getContext("2d");
+      skillsChartInstance = new Chart(ctx1, {
+        type: "bar",
+        data: {
+          labels: skillLabels,
+          datasets: [{
+            label: "Tỷ lệ chính xác (%)",
+            data: skillPercentages,
+            backgroundColor: [
+              "rgba(37, 99, 235, 0.85)",
+              "rgba(79, 70, 229, 0.85)",
+              "rgba(14, 165, 233, 0.85)",
+              "rgba(16, 185, 129, 0.85)",
+              "rgba(245, 158, 11, 0.85)"
+            ],
+            borderRadius: 8,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { callback: (val) => val + "%" }
+            },
+            y: {
+              ticks: { font: { size: 11, weight: "600" } }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `Đạt ${ctx.raw}% (${skillStats[ctx.label].correct}/${skillStats[ctx.label].total} câu)`
+              }
+            }
+          }
+        }
+      });
+
+      // Chart 2: Grouped Bar for Cognitive Levels (Biết - Hiểu - Vận dụng)
+      const levelLabels = ["Biết (20 câu)", "Hiểu (10 câu)", "Vận dụng (5 câu)"];
+      const correctArr = [
+        levelStats["Biết"].correct,
+        levelStats["Hiểu"].correct,
+        levelStats["Vận dụng"].correct
+      ];
+      const wrongArr = [
+        levelStats["Biết"].wrong,
+        levelStats["Hiểu"].wrong,
+        levelStats["Vận dụng"].wrong
+      ];
+
+      const ctx2 = document.getElementById("levelsChart").getContext("2d");
+      levelsChartInstance = new Chart(ctx2, {
+        type: "bar",
+        data: {
+          labels: levelLabels,
+          datasets: [
+            {
+              label: "Số câu Đúng",
+              data: correctArr,
+              backgroundColor: "rgba(16, 185, 129, 0.88)",
+              borderRadius: 6
+            },
+            {
+              label: "Số câu Sai / Bỏ trống",
+              data: wrongArr,
+              backgroundColor: "rgba(244, 63, 94, 0.85)",
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { stepSize: 2 }
+            }
+          },
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { font: { size: 11, weight: "600" } }
+            }
+          }
+        }
+      });
+    }
+
+    function resetExam() {
+      userAnswers = {};
+      isSubmitted = false;
+      isPaused = false;
+      remainingSeconds = totalSeconds;
+      document.getElementById("pauseTimerBtn").textContent = "Tạm dừng";
+      document.getElementById("resultsSection").classList.add("hidden");
+      document.getElementById("aiAnalysisContainer").classList.add("hidden");
+      document.getElementById("aiAnalysisContent").innerHTML = "";
+
+      const submitBtn = document.getElementById("submitExamBtn");
+      submitBtn.disabled = false;
+      submitBtn.className = "w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-brand-600/20 transition flex items-center justify-center gap-2";
+      submitBtn.innerHTML = `
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Nộp bài & Chấm điểm</span>
+      `;
+
+      updateTimerDisplay();
+      renderExam();
+      renderQuestionPalette();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 7. GEMINI AI INTEGRATION (ANALYSIS & DYNAMIC EXAM GENERATION)
+    // =========================================================================
+    async function analyzeResultsWithGemini() {
+      const apiKey = getSavedApiKey();
+      if (!apiKey) {
+        showToast("Vui lòng nhập và lưu Gemini API Key trước khi sử dụng phân tích AI!", "warning");
+        document.getElementById("apiGuideModal").classList.remove("hidden");
+        return;
+      }
+
+      const model = getSelectedModel();
+      const container = document.getElementById("aiAnalysisContainer");
+      const loading = document.getElementById("aiLoadingState");
+      const contentDiv = document.getElementById("aiAnalysisContent");
+
+      container.classList.remove("hidden");
+      loading.classList.remove("hidden");
+      contentDiv.innerHTML = "";
+
+      const allQuestions = getAllQuestions();
+      const letters = ["A", "B", "C", "D"];
+      let correctCount = 0;
+      const wrongDetails = [];
+
+      allQuestions.forEach((q) => {
+        const uChoice = userAnswers[q.num];
+        if (uChoice === q.answer) {
+          correctCount++;
+        } else {
+          wrongDetails.push({
+            cau: q.num,
+            ky_nang: q.skill,
+            don_vi_kien_thuc: q.topic,
+            cap_do: q.level,
+            hoc_sinh_chon: uChoice !== undefined ? `${letters[uChoice]}. ${q.options[uChoice]}` : "Bỏ trống",
+            dap_an_dung: `${letters[q.answer]}. ${q.options[q.answer]}`
+          });
+        }
+      });
+
+      const score7 = (correctCount * 0.2).toFixed(1);
+      const promptText = `
+Bạn là giáo viên Tiếng Anh lớp 12 giàu kinh nghiệm tại tỉnh Tây Ninh, am hiểu sâu sắc Ma trận đề kiểm tra Cuối kỳ I năm học 2026-2027 của Sở GD&ĐT Tây Ninh.
+Hãy phân tích kết quả làm bài trắc nghiệm (35 câu = 7.0 điểm) của học sinh dưới đây:
+- Điểm đạt được: ${score7}/7.0 điểm (Đúng ${correctCount}/35 câu).
+- Danh sách các câu làm sai hoặc bỏ trống (kèm chuyên đề & cấp độ tư duy trong ma trận):
+${JSON.stringify(wrongDetails, null, 2)}
+
+Yêu cầu trình bày bằng Tiếng Việt rõ ràng, truyền cảm hứng, định dạng Markdown đẹp mắt gồm 4 phần:
+1. **Đánh giá tổng quan năng lực**: Nhận xét mức điểm theo chuẩn đánh giá của Sở GD&ĐT Tây Ninh và tỷ lệ hoàn thành ở 3 mức độ (Biết - Hiểu - Vận dụng).
+2. **Chẩn đoán lỗ hổng kiến thức trọng tâm**: Chỉ rõ những đơn vị kiến thức học sinh hay sai nhất (ví dụ: Cụm động từ, Paraphrasing, Đặt câu vào đoạn, Chuyển đổi thì...) và nguyên nhân nhầm lẫn phổ biến.
+3. **Chiến thuật làm bài phòng thi**: Mẹo xử lý nhanh từng dạng bài yếu để tránh mất điểm đáng tiếc.
+4. **Lộ trình ôn tập 7 ngày cá nhân hóa**: Kế hoạch luyện tập cụ thể từng ngày bám sát ma trận Cuối kỳ I lớp 12.
+      `;
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: {
+              temperature: 0.65,
+              maxOutputTokens: 2048
+            }
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data?.error?.message || `Lỗi kết nối API (${response.status})`);
+        }
+
+        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi từ AI.";
+        loading.classList.add("hidden");
+        contentDiv.innerHTML = marked.parse(aiText);
+        showToast(`Phân tích hoàn tất bằng mô hình ${model}!`, "success");
+      } catch (err) {
+        loading.classList.add("hidden");
+        contentDiv.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm">
+            <p class="font-bold mb-1">Không thể kết nối tới Gemini AI (${model})</p>
+            <p>Chi tiết lỗi: <code>${err.message}</code></p>
+            <p class="mt-2">Gợi ý: Hãy kiểm tra lại API Key hoặc chọn sang mô hình <strong>gemini-3.6-flash</strong> / <strong>gemini-3.8-flash</strong> trên thanh cấu hình.</p>
+          </div>
+        `;
+      }
+    }
+
+    async function generateNewExamWithGemini() {
+      const apiKey = getSavedApiKey();
+      if (!apiKey) {
+        showToast("Cần nhập và lưu Gemini API Key để AI tạo đề mới!", "warning");
+        document.getElementById("apiGuideModal").classList.remove("hidden");
+        return;
+      }
+
+      const model = getSelectedModel();
+      const modal = document.getElementById("aiGeneratingModal");
+      modal.classList.remove("hidden");
+
+      const schemaPrompt = `
+Tạo một đề kiểm tra Tiếng Anh lớp 12 Cuối kỳ I (2026-2027) hoàn toàn mới gồm ĐÚNG 35 câu trắc nghiệm tuân thủ chính xác Ma trận Sở GD&ĐT Tây Ninh và trả về DUY NHẤT một chuỗi JSON hợp lệ (không bọc markdown \`\`\`json):
+Cấu trúc JSON bắt buộc:
+{
+  "title": "ĐỀ KIỂM TRA CUỐI KỲ I – MÔN TIẾNG ANH LỚP 12 (ĐỀ AI TẠO CHUẨN MA TRẬN)",
+  "sourceTag": "Đề AI biên soạn • Chuẩn Ma trận Sở GD&ĐT Tây Ninh",
+  "sections": [
+    {
+      "id": "sec1",
+      "skillName": "Đọc điền thông báo/tờ rơi",
+      "header": "PHẦN 1. ĐỌC ĐIỀN THÔNG BÁO / TỜ RƠI / QUẢNG CÁO (12 câu – 2.4 điểm)",
+      "blocks": [
+        {
+          "instruction": "Read the following announcement/advertisement and mark the letter A, B, C, or D...",
+          "passageTitle": "TIÊU ĐỀ ĐOẠN 1",
+          "passageHtml": "<p>Đoạn văn có đánh số chỗ trống <strong>(1) ________</strong> đến <strong>(6) ________</strong></p>",
+          "questions": [
+            {"num": 1, "skill": "Đọc điền thông báo/tờ rơi", "topic": "Hình thái từ", "level": "Biết", "prompt": "Question 1:", "options": ["A","B","C","D"], "answer": 0, "explanation": "Giải thích tiếng Việt"}
+          ]
+        },
+        {
+          "instruction": "Read the following leaflet...",
+          "passageTitle": "TIÊU ĐỀ ĐOẠN 2",
+          "passageHtml": "<p>Đoạn văn có chỗ trống <strong>(7) ________</strong> đến <strong>(12) ________</strong></p>",
+          "questions": []
+        }
+      ]
+    },
+    {
+      "id": "sec2",
+      "skillName": "Sắp xếp",
+      "header": "PHẦN 2. SẮP XẾP HỘI THOẠI / LÁ THƯ / ĐOẠN VĂN (5 câu – 1.0 điểm)",
+      "blocks": [
+        {
+          "instruction": "Mark the letter A, B, C, or D to indicate the best arrangement...",
+          "passageTitle": "",
+          "passageHtml": "",
+          "questions": []
+        }
+      ]
+    },
+    {
+      "id": "sec3",
+      "skillName": "Đọc hiểu 1 (8 câu)",
+      "header": "PHẦN 3. ĐỌC HIỂU 1 (8 câu – 1.6 điểm)",
+      "blocks": [
+        {
+          "instruction": "Read the following passage...",
+          "passageTitle": "TIÊU ĐỀ ĐỌC HIỂU 1",
+          "passageHtml": "<p>Đoạn văn ~250 từ có đánh dấu [I], [II], [III], [IV]</p>",
+          "questions": []
+        }
+      ]
+    },
+    {
+      "id": "sec4",
+      "skillName": "Đọc hiểu 2 (5 câu)",
+      "header": "PHẦN 4. ĐỌC HIỂU 2 (5 câu – 1.0 điểm)",
+      "blocks": [
+        {
+          "instruction": "Read the following passage...",
+          "passageTitle": "TIÊU ĐỀ ĐỌC HIỂU 2",
+          "passageHtml": "<p>Đoạn văn ~300 từ</p>",
+          "questions": []
+        }
+      ]
+    },
+    {
+      "id": "sec5",
+      "skillName": "Viết (Chuyển đổi thì)",
+      "header": "PHẦN 5. VIẾT – CHUYỂN ĐỔI THÌ (5 câu – 1.0 điểm)",
+      "blocks": [
+        {
+          "instruction": "Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning...",
+          "passageTitle": "",
+          "passageHtml": "",
+          "questions": []
+        }
+      ]
+    }
+  ]
+}
+Yêu cầu chi tiết các câu từ 1 đến 35:
+- Câu 1-6: Hình thái từ (Biết), Cụm từ cố định (Hiểu), Từ vựng (Hiểu), Giới từ (Biết), Mạo từ (Biết), Thành ngữ (Vận dụng).
+- Câu 7-12: Lượng từ (Biết), Cụm động từ (Biết), Từ kết nối (Hiểu), So sánh (Biết), Đại từ quan hệ (Biết), Dạng đúng động từ (Biết).
+- Câu 13-14: Hội thoại 3 lượt và 5 lượt (Biết); Câu 15: Lá thư 5 câu (Hiểu); Câu 16-17: 2 Đoạn văn 5 câu (1 Hiểu, 1 Vận dụng).
+- Câu 18-25 (Đọc hiểu 1): 18 Not mentioned (Biết), 19 Đồng nghĩa (Hiểu), 20 Trái nghĩa (Hiểu), 21 Tham chiếu (Biết), 22 Paraphrasing (Vận dụng), 23 True/NOT True (Hiểu), 24 Đặt câu vào [I]-[IV] (Vận dụng), 25 Định vị đoạn (Biết).
+- Câu 26-30 (Đọc hiểu 2): 26 Tham chiếu (Biết), 27 Đồng nghĩa (Hiểu), 28 True/Not True (Hiểu), 29 Chi tiết (Biết), 30 Ý chính/Tiêu đề (Vận dụng).
+- Câu 31-35 (Viết): 5 câu trắc nghiệm chuyển đổi thì (Biết).
+Tất cả "answer" là số nguyên 0, 1, 2 hoặc 3. Giải thích "explanation" chi tiết bằng tiếng Việt.
+      `;
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: schemaPrompt }] }],
+            generationConfig: {
+              temperature: 0.7,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data?.error?.message || `Lỗi API (${response.status})`);
+        }
+
+        let rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        rawText = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+        const parsedExam = JSON.parse(rawText);
+
+        // Validate 35 questions
+        let count = 0;
+        parsedExam.sections.forEach((s) => s.blocks.forEach((b) => (count += b.questions.length)));
+        if (count !== 35) {
+          throw new Error(`Đề AI trả về ${count} câu thay vì 35 câu. Vui lòng thử lại.`);
+        }
+
+        currentExam = parsedExam;
+        resetExam();
+        modal.classList.add("hidden");
+        showToast("Đã tạo đề mới 35 câu chuẩn ma trận Tây Ninh thành công!", "success");
+      } catch (err) {
+        modal.classList.add("hidden");
+        showToast(`Lỗi tạo đề AI: ${err.message}`, "error");
+      }
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS
+    // =========================================================================
+    function bindEvents() {
+      // Mobile toggle API panel
+      document.getElementById("toggleApiPanelBtn").addEventListener("click", () => {
+        const panel = document.getElementById("apiConfigPanel");
+        panel.classList.toggle("hidden");
+        panel.classList.toggle("flex");
+      });
+
+      // Toggle Password visibility
+      document.getElementById("toggleKeyVisibility").addEventListener("click", () => {
+        const input = document.getElementById("geminiApiKeyInput");
+        input.type = input.type === "password" ? "text" : "password";
+      });
+
+      // Save API Key
+      document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
+        const keyVal = document.getElementById("geminiApiKeyInput").value.trim();
+        const modelVal = document.getElementById("geminiModelSelect").value;
+        const customVal = document.getElementById("customModelInput").value.trim();
+
+        localStorage.setItem(LS_API_KEY, keyVal);
+        localStorage.setItem(LS_MODEL_KEY, modelVal);
+        localStorage.setItem(LS_CUSTOM_MODEL, customVal);
+
+        updateApiStatusUI(keyVal);
+        if (keyVal) {
+          showToast(`Đã lưu Gemini API Key & mô hình ${getSelectedModel()}!`, "success");
+        } else {
+          showToast("Đã xóa API Key khỏi bộ nhớ trình duyệt.", "info");
+        }
+      });
+
+      // Model dropdown change
+      document.getElementById("geminiModelSelect").addEventListener("change", (e) => {
+        const customInput = document.getElementById("customModelInput");
+        if (e.target.value === "custom") {
+          customInput.classList.remove("hidden");
+          customInput.focus();
+        } else {
+          customInput.classList.add("hidden");
+        }
+        localStorage.setItem(LS_MODEL_KEY, e.target.value);
+        updateApiStatusUI(getSavedApiKey());
+      });
+
+      // Modals
+      document.getElementById("openGuideModalBtn").addEventListener("click", () => {
+        document.getElementById("apiGuideModal").classList.remove("hidden");
+      });
+      document.getElementById("closeGuideModalBtn").addEventListener("click", () => {
+        document.getElementById("apiGuideModal").classList.add("hidden");
+      });
+      document.getElementById("closeGuideModalFooterBtn").addEventListener("click", () => {
+        document.getElementById("apiGuideModal").classList.add("hidden");
+      });
+
+      document.getElementById("openMatrixModalBtn").addEventListener("click", () => {
+        document.getElementById("matrixModal").classList.remove("hidden");
+      });
+      document.getElementById("closeMatrixModalBtn").addEventListener("click", () => {
+        document.getElementById("matrixModal").classList.add("hidden");
+      });
+
+      // Pause / Resume timer
+      document.getElementById("pauseTimerBtn").addEventListener("click", (e) => {
+        if (isSubmitted) return;
+        isPaused = !isPaused;
+        e.target.textContent = isPaused ? "Tiếp tục" : "Tạm dừng";
+        showToast(isPaused ? "Đã tạm dừng đồng hồ làm bài." : "Tiếp tục tính giờ!", "info");
+      });
+
+      // Submit Exam
+      document.getElementById("submitExamBtn").addEventListener("click", () => {
+        if (isSubmitted) return;
+        gradeExam();
+      });
+
+      // Retry Exam
+      document.getElementById("retryExamBtn").addEventListener("click", () => {
+        resetExam();
+        showToast("Đã làm mới bài thi. Chúc bạn đạt điểm cao!", "info");
+      });
+
+      // AI Analysis
+      document.getElementById("analyzeWithAiBtn").addEventListener("click", () => {
+        analyzeResultsWithGemini();
+      });
+
+      // Generate New Exam with AI
+      document.getElementById("generateAiExamBtn").addEventListener("click", () => {
+        generateNewExamWithGemini();
+      });
+    }
+  </script>
+</body>
+</html>
